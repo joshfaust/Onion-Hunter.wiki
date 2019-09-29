@@ -7,6 +7,8 @@ Joshua.Faust@sevrosecurity.com
 ### Introduction
 Onion-Hunter is a simple framework that anyone can build upon to hunt for specific onion addresses and their subsequent content. This project was originally designed to help me find and categorize onion domains in a broad sense but, I found that a simple keyword base analysis led to some promising results. 
 
+image::https://github.com/cribdragg3r/Onion-Hunter/blob/master/docs/process.png[Onion Hunter Process, link=https://github.com/cribdragg3r/Onion-Hunter/blob/master/docs/process.png]
+
 ---
 ### Quick Start
 * To start a search, make sure the following is completed:
