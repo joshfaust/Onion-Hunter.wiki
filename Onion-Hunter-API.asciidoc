@@ -67,3 +67,7 @@ FOREIGN KEY (DOMAIN_HASH) REFERENCES ONIONS (DOMAIN_HASH));
 ** _getOnions()_ - Takes one (1) argument (String Object) and searches for Onion Domains within the text via a RegEx function.
 *** *RegEx* `https?://(?:[-\w.]|(?:%[\da-fA-F]{2}))+.onion`
 *** *Returns:* List Object of all found domains
+** _isFreshOnionRepo()_ - Checks an Onion Domains Source for the number of Unique Onion Domains listed. If the number of domains found is greater than (>50) 50, categorize the domain as a possible Fresh Onion Source.
+*** *Returns:* Boolean
+** _isTorEstablished()_ - Verifies that the system is connected to a Tor proxy and is capable of navigating to Onion Addresses.
+*** *Returns:* Boolean
