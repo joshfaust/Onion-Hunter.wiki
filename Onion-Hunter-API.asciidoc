@@ -16,8 +16,19 @@ Joshua.Faust@sevrosecurity.com
 * *Description:* This class will maintain all communication to and from the SQLite3 database (_onion.db_). The onion.db file is located within the root directory of the repository and the name is hard coded within this class. If, for any reason, you would like to change the database name or secrutiy level (i.e., password protected), this class would need to be amended. 
 * *Methods:*
 ** _deleteAll()_ - Deletes ALL data from ALL tables and resets the SQLite table index values for the primary keys (id).
+*** *Returns:* N/A
 ** _onionsInsert()_ - Takes six (6) arguments containing information about a specific Onion domain. This function inserts the data into the _ONIONS_ table.
-** freshInsert() - Takes two (2) arguments. This function inserts a Onion domain into the _FRESH_ONIONS_TABLE_.
+*** *Returns:* N/A
+** _freshInsert()_ - Takes two (2) arguments. This function inserts an Onion domain into the _FRESH_ONIONS_SOURCES_ table.
+*** *Returns:* N/A
+** _knownOnionsInsert()_ - Takes two (2) arguments. This function inserts an Onion Domain into the _KNOWN_ONIONS_ table. 
+*** *Returns:* N/A
+** _getFreshOnionDomains()_ - Aggregates a list of all of Onion URI's within the _FRESH_ONION_SOURCES_ table. 
+*** *Returns:* List Object
+** _checkOnionsDuplicate()_ - Checks if a Domain already exists within the _ONIONS_ table.
+*** *Returns:* Boolean
+** _cleanupFreshOnions()_ - Deletes any tuple that does not meet the Fresh Onion requirements from the FRESH_ONION_SOURCES table and then optimizes the _onion.db_.  
+*** *Returns:* N/A
 
 #### Building a Fresh Database 
 If you need to build a new database, below is the SQL statements required to create the three (3) tables that are required for `Hunt.py` to operate. 
@@ -47,9 +58,12 @@ DATE_REPORTED TEXT,
 REPORTED INT NOT NULL,
 FOREIGN KEY (DOMAIN_HASH) REFERENCES ONIONS (DOMAIN_HASH));
 ----
-
-
 ---
 ### Utilities Class
-* *Description:*
+* *Description:* Contains all non-specific functions that are required for use.
 * *Methods:*
+** _getSHA256()_ - Takes one (1) argument (String Object) and returns a SHA256 hash of that object. 
+*** *Returns:* String SHA256 Hash
+** _getOnions()_ - Takes one (1) argument (String Object) and searches for Onion Domains within the text via a RegEx function.
+*** *RegEx* `https?://(?:[-\w.]|(?:%[\da-fA-F]{2}))+.onion`
+*** *Returns:* List Object of all found domains
