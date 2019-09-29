@@ -16,7 +16,8 @@ Joshua.Faust@sevrosecurity.com
 * *Description:* This class will maintain all communication to and from the SQLite3 database (_onion.db_). The onion.db file is located within the root directory of the repository and the name is hard coded within this class. If, for any reason, you would like to change the database name or secrutiy level (i.e., password protected), this class would need to be amended. 
 * *Methods:*
 ** _deleteAll()_ - Deletes ALL data from ALL tables and resets the SQLite table index values for the primary keys (id).
-** _onionsInsert()_ - 
+** _onionsInsert()_ - Takes six (6) arguments containing information about a specific Onion domain. This function inserts the data into the _ONIONS_ table.
+** freshInsert() - Takes two (2) arguments. This function inserts a Onion domain into the _FRESH_ONIONS_TABLE_.
 
 #### Building a Fresh Database 
 If you need to build a new database, below is the SQL statements required to create the three (3) tables that are required for `Hunt.py` to operate. 
