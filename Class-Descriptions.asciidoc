@@ -1,0 +1,54 @@
+= Onion-Hunter API
+Joshua.Faust@sevrosecurity.com
+:toc:
+:toclevels: 3
+
+---
+
+### Configuration Class
+* *Description:* Contains all the user customizable objects such as sub-reddits to search, keyword used to index and categorize onions, and the Reddit API details. All user customization will be contained within this class.
+
+* *Methods:*
+** _$$_init_$$_.py - This is the only method as it contains all the required variables.
+
+---
+### Database Manager Class
+* *Description:* This class will maintain all communication to and from the SQLite3 database (_onion.db_). The onion.db file is located within the root directory of the repository and the name is hard coded within this class. If, for any reason, you would like to change the database name or secrutiy level (i.e., password protected), this class would need to be amended. 
+* *Methods:*
+** _deleteAll()_ - Deletes ALL data from ALL tables and resets the SQLite table index values for the primary keys (id).
+** _onionsInsert()_ - 
+
+#### Building a Fresh Database 
+If you need to build a new database, below is the SQL statements required to create the three (3) tables that are required for `Hunt.py` to operate. 
+
+[source, sql]
+----
+CREATE TABLE ONIONS
+(ID INTEGER PRIMARY KEY AUTOINCREMENT,
+DATE_FOUND TEXT NOT NULL,
+DOMAIN_SOURCE TEXT NOT NULL,
+URI TEXT NOT NULL,
+DOMAIN_HASH TEXT NOT NULL,
+KEYWORD_MATCHES TEXT,
+KEYWORD_MATCHES_SUM INT,
+INDEX_SOURCE TEXT NOT NULL);
+
+CREATE TABLE FRESH_ONION_SOURCES
+(ID INTEGER PRIMARY KEY AUTOINCREMENT,
+URI TEXT NOT NULL,
+DOMAIN_HASH TEXT NOT NULL,
+FOREIGN KEY (DOMAIN_HASH) REFERENCES ONIONS (DOMAIN_HASH));
+
+CREATE TABLE KNOWN_ONIONS
+(ID INTEGER PRIMARY KEY AUTOINCREMENT,
+DOMAIN_HASH TEXT NOT NULL,
+DATE_REPORTED TEXT,
+REPORTED INT NOT NULL,
+FOREIGN KEY (DOMAIN_HASH) REFERENCES ONIONS (DOMAIN_HASH));
+----
+
+
+---
+### Utilities Class
+* *Description:*
+* *Methods:*
