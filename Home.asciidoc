@@ -14,4 +14,4 @@ There are three (3) distinct classes that make up the total Onion Hunting capabi
 2. Database Manager Class - `src/db_manager.py`
 3. Utilities Class - `src/utilties.py`
 
-For more information on each class, including methods and database builds, see https://github.com/cribdragg3r/Onion-Hunter/wiki/Class-Descriptions[Onion-Hunter API]
+For more information on each class, including methods and database builds, see https://github.com/cribdragg3r/Onion-Hunter/wiki/Onion-Hunter-API[Onion-Hunter API]
