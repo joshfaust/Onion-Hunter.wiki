@@ -29,6 +29,9 @@ Joshua.Faust@sevrosecurity.com
 *** *Returns:* Boolean
 ** _cleanupFreshOnions()_ - Deletes any tuple that does not meet the Fresh Onion requirements from the FRESH_ONION_SOURCES table and then optimizes the _onion.db_.  
 *** *Returns:* N/A
+** _cleanupOnions()_ - Deletes all *timeout* domains and any domain that has Facebook or nytimes in the URI.
+*** *Returns:* N/A
+** _addTitlesFromSource()_ - I have amended the _ONIONS_ table to include the HTML INDEX parameter as its own attribute. This is a very fast and easy way for webpage type attribution. This function only uses what's already in the database. Every new finding will have this attribute included. 
 
 #### Building a Fresh Database 
 If you need to build a new database, below is the SQL statements required to create the three (3) tables that are required for `Hunt.py` to operate. 
@@ -40,6 +43,7 @@ CREATE TABLE ONIONS
 DATE_FOUND TEXT NOT NULL,
 DOMAIN_SOURCE TEXT NOT NULL,
 URI TEXT NOT NULL,
+URI_TITLE TEXT,
 DOMAIN_HASH TEXT NOT NULL,
 KEYWORD_MATCHES TEXT,
 KEYWORD_MATCHES_SUM INT,
@@ -71,3 +75,5 @@ FOREIGN KEY (DOMAIN_HASH) REFERENCES ONIONS (DOMAIN_HASH));
 *** *Returns:* Boolean
 ** _isTorEstablished()_ - Verifies that the system is connected to a Tor proxy and is capable of navigating to Onion Addresses.
 *** *Returns:* Boolean
+** _deepPasteEnum()_ - Deep Paste uses MD5's in the URI. This function finds all the MD5's to build valid URI's for searching. 
+*** *Returns:* List
